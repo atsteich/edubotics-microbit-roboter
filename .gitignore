@@ -1,0 +1,6 @@
+built/
+node_modules/
+pxt_modules/
+mkc.json
+# Betzold-Anleitung darf nicht veröffentlicht werden
+*.pdf
