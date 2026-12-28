@@ -1,46 +1,46 @@
-// Motortest für das Gerät. Prüfliste: siehe README.md
-let schritt = 0
+// Motor test for the device. Connect motors to E (right) and F (left) only.
+let step = 0
 
-// A: nächster Fahrbefehl
+// A: next driving command: forward, backward, left, right, stop
 input.onButtonPressed(Button.A, function () {
-    schritt += 1
-    if (schritt == 1) {
-        edubotics.fahre(EduFahrt.Vorwaerts, 50)
-        basic.showString("V")
-    } else if (schritt == 2) {
-        edubotics.fahre(EduFahrt.Rueckwaerts, 50)
-        basic.showString("R")
-    } else if (schritt == 3) {
-        edubotics.fahre(EduFahrt.Links, 50)
+    step += 1
+    if (step == 1) {
+        edubotics.drive(EduDrive.Forward, 50)
+        basic.showArrow(ArrowNames.North)
+    } else if (step == 2) {
+        edubotics.drive(EduDrive.Backward, 50)
+        basic.showArrow(ArrowNames.South)
+    } else if (step == 3) {
+        edubotics.drive(EduDrive.Left, 50)
         basic.showArrow(ArrowNames.West)
-    } else if (schritt == 4) {
-        edubotics.fahre(EduFahrt.Rechts, 50)
+    } else if (step == 4) {
+        edubotics.drive(EduDrive.Right, 50)
         basic.showArrow(ArrowNames.East)
     } else {
-        schritt = 0
-        edubotics.stoppeMotor(EduMotorStopp.Alle)
+        step = 0
+        edubotics.stopMotor(EduMotorStop.All)
         basic.showIcon(IconNames.No)
     }
 })
 
-// B: Motor E läuft 3 Sekunden, danach erscheint ein Haken
+// B: motor E runs for 3 seconds, then a tick appears
 input.onButtonPressed(Button.B, function () {
     basic.clearScreen()
-    edubotics.motorDrehtSekunden(EduMotor.E, EduRichtung.Vorwaerts, 50, 3)
+    edubotics.runMotorFor(EduMotor.E, EduDirection.Forward, 50, 3)
     basic.showIcon(IconNames.Yes)
 })
 
-// A+B: alles stoppen
+// A+B: stop everything
 input.onButtonPressed(Button.AB, function () {
-    schritt = 0
-    edubotics.stoppeMotor(EduMotorStopp.Alle)
+    step = 0
+    edubotics.stopMotor(EduMotorStop.All)
     basic.showIcon(IconNames.No)
 })
 
-// Logo berühren: nur Motor F, 2 Sekunden vorwärts
+// Touch the logo: only motor F, forward for 2 seconds
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     basic.showString("F")
-    edubotics.motorDrehtSekunden(EduMotor.F, EduRichtung.Vorwaerts, 50, 2)
+    edubotics.runMotorFor(EduMotor.F, EduDirection.Forward, 50, 2)
     basic.clearScreen()
 })
 

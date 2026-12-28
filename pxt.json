@@ -1,14 +1,16 @@
 {
     "name": "edubotics",
     "version": "0.0.1",
-    "description": "Einfache deutsche Blöcke für das eduBotics micro:bit-Set (Motoren, Sensoren, Licht). Für micro:bit V2.",
+    "description": "Simple blocks for the eduBotics micro:bit set (motors, lights, sensors). For micro:bit V2.",
     "license": "MIT",
     "dependencies": {
         "core": "*"
     },
     "files": [
         "main.ts",
-        "README.md"
+        "README.md",
+        "_locales/de/edubotics-strings.json",
+        "_locales/de/edubotics-jsdoc-strings.json"
     ],
     "testFiles": [
         "test.ts"

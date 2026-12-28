@@ -12,7 +12,7 @@ In [MakeCode](https://makecode.microbit.org/?lang=de) ein Projekt öffnen, auf *
 https://github.com/atsteich/edubotics-microbit-roboter
 ```
 
-Danach erscheint links die Gruppe **eduBotics**.
+Danach erscheint links die Gruppe **eduBotics**. Die Blöcke erscheinen auf Deutsch, wenn MakeCode auf Deutsch eingestellt ist, sonst auf Englisch.
 
 ## Steckplätze
 
