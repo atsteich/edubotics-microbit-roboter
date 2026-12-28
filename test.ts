@@ -37,12 +37,10 @@ input.onButtonPressed(Button.AB, function () {
     basic.showIcon(IconNames.No)
 })
 
-// Logo berühren: Motor G, dann Motor H, je 2 Sekunden vorwärts
+// Logo berühren: nur Motor F, 2 Sekunden vorwärts
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
-    basic.showString("G")
-    edubotics.motorDrehtSekunden(EduMotor.G, EduRichtung.Vorwaerts, 50, 2)
-    basic.showString("H")
-    edubotics.motorDrehtSekunden(EduMotor.H, EduRichtung.Vorwaerts, 50, 2)
+    basic.showString("F")
+    edubotics.motorDrehtSekunden(EduMotor.F, EduRichtung.Vorwaerts, 50, 2)
     basic.clearScreen()
 })
 
